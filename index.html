@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>donaaaiire</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #0a0a0f;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        linear-gradient(30deg, rgba(80, 0, 120, 0.08) 1px, transparent 1px),
+        linear-gradient(150deg, rgba(80, 0, 120, 0.08) 1px, transparent 1px);
+      background-size: 60px 60px;
+      z-index: -1;
+      animation: gridMove 40s infinite linear;
+    }
+
+    @keyframes gridMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-60px, -60px); }
+    }
+
+    .container {
+      text-align: center;
+      max-width: 800px;
+      padding: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .username {
+      font-size: 4rem;
+      font-weight: 800;
+      color: #8a2be2;
+      margin-bottom: 1rem;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 1s forwards 0.3s;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .username::before,
+    .username::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+    }
+
+    .username::before {
+      color: #ff00ff;
+      clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+      animation: glitch-1 0.3s infinite paused;
+    }
+
+    .username::after {
+      color: #00ffff;
+      clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+      animation: glitch-2 0.3s infinite paused;
+    }
+
+    .username:hover::before,
+    .username:hover::after {
+      opacity: 0.8;
+      animation-play-state: running;
+    }
+
+    @keyframes glitch-1 {
+      0%, 100% { transform: translate(0); }
+      20% { transform: translate(-3px, 2px); }
+      40% { transform: translate(3px, -2px); }
+      60% { transform: translate(-2px, 1px); }
+      80% { transform: translate(2px, -1px); }
+    }
+
+    @keyframes glitch-2 {
+      0%, 100% { transform: translate(0); }
+      20% { transform: translate(2px, -1px); }
+      40% { transform: translate(-2px, 2px); }
+      60% { transform: translate(1px, -2px); }
+      80% { transform: translate(-1px, 2px); }
+    }
+
+    /* ===== OJO FLUIDO ===== */
+    #eye-svg-container {
+      margin: 1.5rem auto 1.8rem;
+      width: 100px;
+      height: 100px;
+      opacity: 0;
+      animation: fadeIn 1s forwards 0.7s;
+      position: relative;
+    }
+
+    #eye-svg-container::after {
+      content: "";
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      right: -10px;
+      bottom: -10px;
+      border-radius: 35px;
+      box-shadow: 0 0 0 0 rgba(138, 43, 226, 0.5);
+      animation: pulseGlow 3s infinite;
+      z-index: -1;
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0 0 rgba(138, 43, 226, 0.5); }
+      70% { box-shadow: 0 0 0 15px rgba(138, 43, 226, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(138, 43, 226, 0); }
+    }
+
+    .eye-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .eye-background {
+      fill: #0a0a0f;
+      filter: url(#glow);
+    }
+
+    .iris {
+      fill: #b34dff;
+      stroke: #8a2be2;
+      stroke-width: 2;
+    }
+
+    .pupil {
+      fill: #000;
+      /* Fija en el centro */
+      transform-origin: center;
+      transition: transform 0.08s ease-out;
+      /* Asegurar que se renderice con GPU */
+      will-change: transform;
+    }
+
+    .bio {
+      font-size: 1.3rem;
+      line-height: 1.6;
+      color: #d9c7ff;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1s forwards 0.9s;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 1.8rem;
+      margin-top: 1.5rem;
+      opacity: 0;
+      animation: fadeIn 1s forwards 1.2s;
+    }
+
+    .social-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #8a2be2;
+      transition: transform 0.3s ease;
+    }
+
+    .social-link:hover {
+      transform: translateY(-8px) rotate(5deg);
+    }
+
+    .social-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      color: #8a2be2;
+      transition: all 0.3s ease;
+    }
+
+    .social-link:hover .social-icon {
+      text-shadow: 0 0 10px rgba(138, 43, 226, 0.7);
+      transform: scale(1.15);
+    }
+
+    .social-link[href*="instagram"] .social-icon:hover { color: #e1306c; }
+    .social-link[href*="tiktok"] .social-icon:hover { color: #000; }
+    .social-link[href*="twitch"] .social-icon:hover { color: #9146ff; }
+    .social-link[href*="discord"] .social-icon:hover { color: #5865f2; }
+
+    .social-label {
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    .discord-username {
+      margin-top: 1.2rem;
+      font-size: 0.95rem;
+      color: #b066ff;
+      opacity: 0;
+      animation: fadeIn 1s forwards 1.4s;
+    }
+
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 600px) {
+      .username { font-size: 2.8rem; }
+      .bio { font-size: 1.1rem; }
+      .social-icon { font-size: 2rem; }
+      #eye-svg-container {
+        width: 80px;
+        height: 80px;
+        margin: 1.2rem auto 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="username" data-text="donaaaiire">donaaaiire</h1>
+
+    <div id="eye-svg-container">
+      <svg class="eye-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+        <rect class="eye-background" x="10" y="10" width="80" height="80" rx="25" ry="25"/>
+        <circle class="iris" cx="50" cy="50" r="28"/>
+        <!-- Pupila fija en el centro, movida por transform -->
+        <circle class="pupil" id="pupil" cx="50" cy="50" r="12"/>
+      </svg>
+    </div>
+
+    <p class="bio">
+      💜 Soy Donaaaiire 🚀 Champion en Rocket League 🎮 Aquí verás tryhard, risas y momentazos 🔥 Vente a la familia y disfruta del vicio ⚡
+    </p>
+
+    <div class="socials">
+      <a href="https://www.instagram.com/donaaaiire/" target="_blank" class="social-link">
+        <i class="fab fa-instagram social-icon"></i>
+        <span class="social-label">Instagram</span>
+      </a>
+      <a href="https://www.tiktok.com/@alvaro._dm" target="_blank" class="social-link">
+        <i class="fab fa-tiktok social-icon"></i>
+        <span class="social-label">TikTok</span>
+      </a>
+      <a href="https://www.twitch.tv/donaaaiire" target="_blank" class="social-link">
+        <i class="fab fa-twitch social-icon"></i>
+        <span class="social-label">Twitch</span>
+      </a>
+      <a href="https://discord.com/users/donaaaiire" target="_blank" class="social-link">
+        <i class="fab fa-discord social-icon"></i>
+        <span class="social-label">Discord</span>
+      </a>
+    </div>
+
+    <p class="discord-username">Usuario de Discord: donaaaiire</p>
+  </div>
+
+  <script>
+    document.addEventListener('mousemove', (e) => {
+      const pupil = document.getElementById('pupil');
+      const eyeContainer = document.querySelector('#eye-svg-container');
+      
+      if (!pupil || !eyeContainer) return;
+
+      const rect = eyeContainer.getBoundingClientRect();
+      const eyeCenterX = rect.left + rect.width / 2;
+      const eyeCenterY = rect.top + rect.height / 2;
+
+      const dx = e.clientX - eyeCenterX;
+      const dy = e.clientY - eyeCenterY;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+
+      // Limitar movimiento visual (máx 10px de desplazamiento)
+      const maxMove = 10;
+      const moveX = (dx / distance) * Math.min(distance, maxMove) || 0;
+      const moveY = (dy / distance) * Math.min(distance, maxMove) || 0;
+
+      // Escala: de 0.4 (muy cerca) a 1.3 (lejos)
+      let scale;
+      if (distance < 80) {
+        scale = 0.4 + (distance / 80) * 0.6; // 0.4 → 1.0
+      } else {
+        scale = 1.0 + Math.min((distance - 80) / 300, 1) * 0.3; // 1.0 → 1.3
+      }
+
+      // Aplicar transform (mucho más fluido)
+      pupil.style.transform = `translate(${moveX}px, ${moveY}px) scale(${scale})`;
+    });
+  </script>
+</body>
+</html>
